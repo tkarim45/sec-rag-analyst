@@ -1,0 +1,23 @@
+# Labeled eval set. expected_sections = the 10-K Item that should answer the question;
+# expected_keywords = facts that should appear in retrieved context (key-free grounding proxy).
+# Tuned for the --sample filing; extend with real questions after ingesting a real 10-K.
+questions:
+  - question: What are the company's main risk factors?
+    expected_sections: ["Item 1A"]
+    expected_keywords: ["competition", "cybersecurity", "customers"]
+
+  - question: How much did revenue grow year over year?
+    expected_sections: ["Item 7"]
+    expected_keywords: ["14%", "revenue", "cloud"]
+
+  - question: What was the gross margin and how did it change?
+    expected_sections: ["Item 7"]
+    expected_keywords: ["62%", "basis points", "margin"]
+
+  - question: What business segments does the company operate in?
+    expected_sections: ["Item 1"]
+    expected_keywords: ["cloud", "professional services", "segments"]
+
+  - question: What regulatory or data-privacy risks does the company face?
+    expected_sections: ["Item 1A"]
+    expected_keywords: ["GDPR", "CCPA", "regulatory"]

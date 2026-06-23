@@ -1,0 +1,24 @@
+# data + index artifacts (rebuild from src; large)
+data/raw/*
+data/processed/*
+data/index/*
+!data/**/.gitkeep
+
+# secrets
+.env
+
+# python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+env/
+
+# models cache (sentence-transformers)
+.cache/
+
+# os / editor
+.DS_Store
+.vscode/
+.idea/

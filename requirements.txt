@@ -1,0 +1,23 @@
+# ingestion
+requests>=2.31
+beautifulsoup4>=4.12
+lxml>=5.0
+
+# retrieval
+rank-bm25>=0.2.2
+sentence-transformers>=3.0   # BGE embed + cross-encoder rerank (CPU-friendly)
+faiss-cpu>=1.8
+numpy>=1.26
+
+# generation
+anthropic>=0.40             # Claude (claude-opus-4-8); optional at runtime
+
+# serving + ui
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pydantic>=2.6
+streamlit>=1.33
+
+# eval + dev
+pyyaml>=6.0
+pytest>=8.0
