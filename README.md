@@ -1,6 +1,6 @@
 # 📚 SEC 10-K RAG Analyst — grounded, cited answers over annual reports
 
-> **Portfolio idea #14 (senior variant).** A production-style RAG assistant over SEC 10-K
+> **A production-style RAG assistant over SEC 10-K**
 > filings: **hybrid retrieval (BM25 + dense) → cross-encoder reranking → grounded answers
 > with inline [n] citations**, plus a **labeled eval** that measures section-recall and
 > isolates the reranker's lift. FastAPI service + Streamlit UI. Runs offline end-to-end
