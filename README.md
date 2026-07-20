@@ -1,4 +1,4 @@
-# 📚 SEC 10-K RAG Analyst — grounded, cited answers over annual reports
+# 📚 SEC 10-K RAG Analyst: grounded, cited answers over annual reports
 
 > **A production-style RAG assistant over SEC 10-K**
 > filings: **hybrid retrieval (BM25 + dense) → cross-encoder reranking → grounded answers
@@ -7,7 +7,7 @@
 > (synthetic filing + extractive fallback); plug in a Claude key and a real ticker for the
 > full experience.
 
-10-Ks are the hard case for RAG — 100+ pages, dense tables, repetitive boilerplate, and
+10-Ks are the hard case for RAG, 100+ pages, dense tables, repetitive boilerplate, and
 cross-references. Naive "embed everything + top-k cosine" retrieves plausible-but-wrong
 passages. This repo does the parts that actually matter in production: **section-aware
 chunking, hybrid lexical+dense retrieval, reranking, citations, and measurement.**
@@ -19,7 +19,7 @@ chunking, hybrid lexical+dense retrieval, reranking, citations, and measurement.
 | Tutorial RAG | This |
 |---|---|
 | One embedding model, top-k cosine | **Hybrid** BM25 + dense, **RRF-fused**, then **cross-encoder reranked** |
-| Chunk by fixed characters | **Section-aware** chunking — never straddles an Item boundary |
+| Chunk by fixed characters | **Section-aware** chunking, never straddles an Item boundary |
 | "Looks right" | **Labeled eval**: section-recall@k + **reranker ablation** (lift, measured) |
 | Answer with no provenance | **Inline [n] citations** to the exact retrieved passage |
 | Notebook | **FastAPI `/ask` + Streamlit UI**, Dockerized |
@@ -52,7 +52,7 @@ SEC EDGAR 10-K
 
 - **Retrieval:** `rank-bm25` (lexical) + `sentence-transformers` BGE-small (dense) + FAISS;
   `BAAI/bge-reranker-base` cross-encoder for reranking.
-- **Generation:** Claude **`claude-opus-4-8`** via the `anthropic` SDK — grounded answers
+- **Generation:** Claude **`claude-opus-4-8`** via the `anthropic` SDK, grounded answers
   with inline `[n]` citations. Falls back to extractive (top passages) with no API key.
 - **Serving / UI:** FastAPI + Streamlit. **Ops:** Docker.
 
@@ -60,7 +60,7 @@ SEC EDGAR 10-K
 
 ## Quickstart
 
-> Uses the conda **`personal`** env (per environment conventions — never `base`).
+> Uses the conda **`personal`** env (per environment conventions, never `base`).
 
 ```bash
 PY=~/miniconda3/envs/personal/bin/python
@@ -96,12 +96,12 @@ $PY -m streamlit run app/streamlit_app.py
 
 `src/retrieve.py` runs four stages so each one's contribution is measurable:
 
-1. **BM25** top-N — exact terms, numbers, Item references.
-2. **Dense** top-N — paraphrase ("how profitable" ≈ "gross margin").
-3. **RRF fusion** — rank-based merge; no fragile score normalization.
-4. **Cross-encoder rerank** — reads (query, passage) jointly for precision.
+1. **BM25** top-N, exact terms, numbers, Item references.
+2. **Dense** top-N, paraphrase ("how profitable" ≈ "gross margin").
+3. **RRF fusion**, rank-based merge; no fragile score normalization.
+4. **Cross-encoder rerank**, reads (query, passage) jointly for precision.
 
-Pass `--no-rerank` (CLI) or `rerank=False` to return the fused list — that's the ablation
+Pass `--no-rerank` (CLI) or `rerank=False` to return the fused list, that's the ablation
 the eval uses to prove the reranker earns its latency.
 
 ---
@@ -110,11 +110,11 @@ the eval uses to prove the reranker earns its latency.
 
 `src/evaluate.py` scores a labeled question set (`eval/questions.yaml`):
 
-- **section recall@k** — did retrieval surface a chunk from the Item that should answer it?
-- **reranker ablation** — the same metric with rerank ON vs OFF → the **lift**.
-- **keyword grounding** — fraction of expected facts present in retrieved context (a
+- **section recall@k**, did retrieval surface a chunk from the Item that should answer it?
+- **reranker ablation**, the same metric with rerank ON vs OFF → the **lift**.
+- **keyword grounding**, fraction of expected facts present in retrieved context (a
   key-free proxy for "could the model answer faithfully?").
-- **faithfulness (opt-in)** — an LLM judge over answer-vs-context, when `ANTHROPIC_API_KEY` is set.
+- **faithfulness (opt-in)**, an LLM judge over answer-vs-context, when `ANTHROPIC_API_KEY` is set.
 
 **Resume bullet (fill after running on a real 10-K):**
 > *Built a production RAG assistant over SEC 10-K filings (hybrid BM25+dense retrieval,
