@@ -14,6 +14,13 @@ chunking, hybrid lexical+dense retrieval, reranking, citations, and measurement.
 
 ---
 
+
+## Architecture
+
+![architecture](docs/assets/architecture.png)
+
+*Interactive/exportable version: [`docs/assets/architecture.html`](docs/assets/architecture.html).*
+
 ## Why this is the senior version
 
 | Tutorial RAG | This |
