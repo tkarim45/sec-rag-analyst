@@ -183,92 +183,101 @@
 <body>
   <div class="container" id="report-container">
     <div class="header"><div class="header-row"><div class="pulse-dot"></div>
-      <h1>SEC RAG Analyst — Architecture</h1>
+      <h1>SEC 10-K RAG Analyst — Architecture</h1>
       <div class="toolbar"><div class="toolbar-actions"><button onclick="copyAsImage(this)">📋 Copy</button><button onclick="downloadPNG(this)">🖼️ PNG</button><button onclick="downloadPDF(this)">📄 PDF</button></div><button class="toolbar-toggle" onclick="this.parentElement.classList.toggle('expanded')">⋯</button></div>
-    </div><p class="subtitle">Production-style RAG over SEC 10-K filings: hybrid BM25+dense retrieval, RRF fusion, cross-encoder rerank, answers with inline citations.</p></div>
-    <div class="diagram-container"><svg viewBox="0 0 1280 600">
+    </div><p class="subtitle">A production-style RAG assistant over SEC 10-K filings: hybrid retrieval, cross-encoder reranking, grounded answers with inline citations, plus a labeled eval that isolates the reranker's lift.</p></div>
+    <div class="diagram-container"><svg viewBox="0 0 1360 755">
 <defs><marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#64748b"/></marker><marker id="loop" markerWidth="11" markerHeight="8" refX="9" refY="4" orient="auto"><polygon points="0 0, 11 4, 0 8" fill="#22d3ee"/></marker><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="0.5"/></pattern></defs>
-<rect width="1280" height="600" fill="url(#grid)"/>
-<rect x="24" y="70" width="1232" height="150" rx="12" fill="rgba(34,211,238,0.04)" stroke="#22d3ee" stroke-width="1" stroke-dasharray="8,4"/>
-<text x="38" y="88" fill="#22d3ee" font-size="10" font-weight="600">① INGEST 10-Ks  ·  section-aware chunking → dual index</text>
-<rect x="24" y="320" width="1232" height="150" rx="12" fill="rgba(52,211,153,0.04)" stroke="#34d399" stroke-width="1" stroke-dasharray="8,4"/>
-<text x="38" y="338" fill="#34d399" font-size="10" font-weight="600">② ANSWER WITH CITATIONS  ·  hybrid retrieve → rerank → grounded answer</text>
-<line x1="215" y1="126" x2="250" y2="126" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-<line x1="420" y1="126" x2="455" y2="126" stroke="#34d399" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-<text x="438" y="121" fill="#94a3b8" font-size="8.5" text-anchor="middle">chunks</text>
-<line x1="625" y1="126" x2="660" y2="126" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-<path d="M 582 157 C 725 157, 725 126, 867 126" fill="none" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-<line x1="215" y1="391" x2="250" y2="391" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-<path d="M 745 157 C 540 157, 540 360, 335 360" fill="none" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-<text x="540" y="256" fill="#94a3b8" font-size="8.5" text-anchor="middle">dense</text>
-<path d="M 952 157 C 665 157, 665 360, 378 360" fill="none" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-<text x="665" y="254" fill="#94a3b8" font-size="8.5" text-anchor="middle">sparse</text>
-<line x1="420" y1="391" x2="455" y2="391" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-<line x1="625" y1="391" x2="660" y2="391" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-<text x="642" y="386" fill="#94a3b8" font-size="8.5" text-anchor="middle">fuse</text>
-<line x1="830" y1="391" x2="867" y2="391" stroke="#fbbf24" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-<text x="848" y="386" fill="#94a3b8" font-size="8.5" text-anchor="middle">top-k</text>
-<line x1="1037" y1="391" x2="1073" y2="391" stroke="#22d3ee" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-<rect x="45" y="95" width="170" height="62" rx="7" fill="#0f172a"/>
-<rect x="45" y="95" width="170" height="62" rx="7" fill="rgba(30, 41, 59, 0.5)" stroke="#94a3b8" stroke-width="1.5"/>
-<text x="130" y="115" fill="#fff" font-size="11" font-weight="600" text-anchor="middle">SEC 10-K Filings</text>
-<text x="130" y="131" fill="#94a3b8" font-size="9" text-anchor="middle">EDGAR</text>
-<rect x="250" y="95" width="170" height="62" rx="7" fill="#0f172a"/>
-<rect x="250" y="95" width="170" height="62" rx="7" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1.5"/>
-<text x="335" y="115" fill="#fff" font-size="11" font-weight="600" text-anchor="middle">Section Chunker</text>
-<text x="335" y="131" fill="#94a3b8" font-size="9" text-anchor="middle">structure-aware</text>
-<rect x="455" y="95" width="170" height="62" rx="7" fill="#0f172a"/>
-<rect x="455" y="95" width="170" height="62" rx="7" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1.5"/>
-<text x="540" y="115" fill="#fff" font-size="11" font-weight="600" text-anchor="middle">Embed (BGE)</text>
-<text x="540" y="131" fill="#94a3b8" font-size="9" text-anchor="middle">bge-large</text>
-<rect x="660" y="95" width="170" height="62" rx="7" fill="#0f172a"/>
-<rect x="660" y="95" width="170" height="62" rx="7" fill="rgba(76, 29, 149, 0.4)" stroke="#a78bfa" stroke-width="1.5"/>
-<text x="745" y="115" fill="#fff" font-size="11" font-weight="600" text-anchor="middle">FAISS</text>
-<text x="745" y="131" fill="#94a3b8" font-size="9" text-anchor="middle">dense vectors</text>
-<rect x="867" y="95" width="170" height="62" rx="7" fill="#0f172a"/>
-<rect x="867" y="95" width="170" height="62" rx="7" fill="rgba(76, 29, 149, 0.4)" stroke="#a78bfa" stroke-width="1.5"/>
-<text x="952" y="115" fill="#fff" font-size="11" font-weight="600" text-anchor="middle">BM25</text>
-<text x="952" y="131" fill="#94a3b8" font-size="9" text-anchor="middle">sparse index</text>
-<rect x="45" y="360" width="170" height="62" rx="7" fill="#0f172a"/>
-<rect x="45" y="360" width="170" height="62" rx="7" fill="rgba(30, 41, 59, 0.5)" stroke="#94a3b8" stroke-width="1.5"/>
-<text x="130" y="380" fill="#fff" font-size="11" font-weight="600" text-anchor="middle">Analyst Question</text>
-<text x="130" y="396" fill="#94a3b8" font-size="9" text-anchor="middle">natural language</text>
-<rect x="250" y="360" width="170" height="62" rx="7" fill="#0f172a"/>
-<rect x="250" y="360" width="170" height="62" rx="7" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1.5"/>
-<text x="335" y="380" fill="#fff" font-size="11" font-weight="600" text-anchor="middle">Hybrid Retrieve</text>
-<text x="335" y="396" fill="#94a3b8" font-size="9" text-anchor="middle">dense + sparse top-k</text>
-<rect x="455" y="360" width="170" height="62" rx="7" fill="#0f172a"/>
-<rect x="455" y="360" width="170" height="62" rx="7" fill="rgba(76, 29, 149, 0.4)" stroke="#a78bfa" stroke-width="1.5"/>
-<text x="540" y="380" fill="#fff" font-size="11" font-weight="600" text-anchor="middle">RRF Fusion</text>
-<text x="540" y="396" fill="#94a3b8" font-size="9" text-anchor="middle">reciprocal rank</text>
-<rect x="660" y="360" width="170" height="62" rx="7" fill="#0f172a"/>
-<rect x="660" y="360" width="170" height="62" rx="7" fill="rgba(76, 29, 149, 0.4)" stroke="#a78bfa" stroke-width="1.5"/>
-<text x="745" y="380" fill="#fff" font-size="11" font-weight="600" text-anchor="middle">Cross-Encoder</text>
-<text x="745" y="396" fill="#94a3b8" font-size="9" text-anchor="middle">rerank top-k</text>
-<rect x="867" y="360" width="170" height="62" rx="7" fill="#0f172a"/>
-<rect x="867" y="360" width="170" height="62" rx="7" fill="rgba(120, 53, 15, 0.3)" stroke="#fbbf24" stroke-width="1.5"/>
-<text x="952" y="380" fill="#fff" font-size="11" font-weight="600" text-anchor="middle">Claude</text>
-<text x="952" y="396" fill="#94a3b8" font-size="9" text-anchor="middle">answer + inline citations</text>
-<rect x="1073" y="360" width="170" height="62" rx="7" fill="#0f172a"/>
-<rect x="1073" y="360" width="170" height="62" rx="7" fill="rgba(8, 51, 68, 0.4)" stroke="#22d3ee" stroke-width="1.5"/>
-<text x="1158" y="380" fill="#fff" font-size="11" font-weight="600" text-anchor="middle">Streamlit / FastAPI</text>
-<text x="1158" y="396" fill="#94a3b8" font-size="9" text-anchor="middle">cited answer</text>
-<text x="40" y="572" fill="#fff" font-size="10" font-weight="600">Legend</text>
-<rect x="106" y="563" width="15" height="10" rx="2" fill="rgba(8, 51, 68, 0.4)" stroke="#22d3ee" stroke-width="1"/>
-<text x="126" y="572" fill="#94a3b8" font-size="8.5">Frontend/UI</text>
-<rect x="223" y="563" width="15" height="10" rx="2" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1"/>
-<text x="243" y="572" fill="#94a3b8" font-size="8.5">Backend</text>
-<rect x="312" y="563" width="15" height="10" rx="2" fill="rgba(76, 29, 149, 0.4)" stroke="#a78bfa" stroke-width="1"/>
-<text x="332" y="572" fill="#94a3b8" font-size="8.5">Data/Index</text>
-<rect x="422" y="563" width="15" height="10" rx="2" fill="rgba(120, 53, 15, 0.3)" stroke="#fbbf24" stroke-width="1"/>
-<text x="442" y="572" fill="#94a3b8" font-size="8.5">Model/Cloud</text>
-<rect x="539" y="563" width="15" height="10" rx="2" fill="rgba(136, 19, 55, 0.4)" stroke="#fb7185" stroke-width="1"/>
-<text x="559" y="572" fill="#94a3b8" font-size="8.5">Safety/Gate</text>
-<rect x="656" y="563" width="15" height="10" rx="2" fill="rgba(251, 146, 60, 0.3)" stroke="#fb923c" stroke-width="1"/>
-<text x="676" y="572" fill="#94a3b8" font-size="8.5">Pipeline</text>
+<rect width="1360" height="755" fill="url(#grid)"/>
+<rect x="80" y="59" width="1191" height="158" rx="12" fill="rgba(167,139,250,0.04)" stroke="#a78bfa" stroke-width="1" stroke-dasharray="8,4"/>
+<text x="94" y="78" fill="#a78bfa" font-size="10" font-weight="600">① SECTION-AWARE INGEST</text>
+<rect x="89" y="299" width="1182" height="158" rx="12" fill="rgba(52,211,153,0.04)" stroke="#34d399" stroke-width="1" stroke-dasharray="8,4"/>
+<text x="103" y="318" fill="#34d399" font-size="10" font-weight="600">② FOUR RETRIEVAL STAGES, EACH MEASURABLE</text>
+<rect x="89" y="529" width="549" height="158" rx="12" fill="rgba(34,211,238,0.04)" stroke="#22d3ee" stroke-width="1" stroke-dasharray="8,4"/>
+<text x="103" y="548" fill="#22d3ee" font-size="10" font-weight="600">③ SHIP</text>
+<line x1="274" y1="150" x2="434" y2="150" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+<text x="354" y="143" fill="#cbd5e1" font-size="8.5" text-anchor="middle">ticker → CIK</text>
+<line x1="606" y1="150" x2="772" y2="150" stroke="#a78bfa" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+<text x="689" y="143" fill="#cbd5e1" font-size="8.5" text-anchor="middle">Item sections</text>
+<line x1="928" y1="150" x2="1095" y2="150" stroke="#a78bfa" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+<text x="1011" y="143" fill="#cbd5e1" font-size="8.5" text-anchor="middle">word windows</text>
+<line x1="1170" y1="191" x2="1170" y2="349" stroke="#34d399" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+<text x="1214" y="273" fill="#cbd5e1" font-size="8.5" text-anchor="middle">BM25 + FAISS</text>
+<line x1="1095" y1="390" x2="925" y2="390" stroke="#34d399" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+<text x="1010" y="383" fill="#cbd5e1" font-size="8.5" text-anchor="middle">two ranked lists</text>
+<line x1="775" y1="390" x2="595" y2="390" stroke="#fb7185" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+<text x="685" y="383" fill="#cbd5e1" font-size="8.5" text-anchor="middle">fused</text>
+<line x1="445" y1="390" x2="265" y2="390" stroke="#fbbf24" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+<text x="355" y="383" fill="#cbd5e1" font-size="8.5" text-anchor="middle">top-k</text>
+<line x1="190" y1="431" x2="190" y2="586" stroke="#22d3ee" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+<text x="249" y="512" fill="#cbd5e1" font-size="8.5" text-anchor="middle">answer + citations</text>
+<line x1="520" y1="431" x2="520" y2="579" stroke="#fb7185" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+<text x="553" y="508" fill="#cbd5e1" font-size="8.5" text-anchor="middle">ablation</text>
+<rect x="106" y="109" width="167" height="82" rx="7" fill="#0f172a"/>
+<rect x="106" y="109" width="167" height="82" rx="7" fill="rgba(30, 41, 59, 0.5)" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="190" y="131" fill="#fff" font-size="11.5" font-weight="600" text-anchor="middle">SEC EDGAR 10-K</text>
+<text x="190" y="149" fill="#94a3b8" font-size="9.0" text-anchor="middle">100+ pages · dense tables</text>
+<text x="190" y="164" fill="#94a3b8" font-size="9.0" text-anchor="middle">repetitive boilerplate</text>
+<rect x="434" y="109" width="172" height="82" rx="7" fill="#0f172a"/>
+<rect x="434" y="109" width="172" height="82" rx="7" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1.5"/>
+<text x="520" y="131" fill="#fff" font-size="11.5" font-weight="600" text-anchor="middle">ingest.py</text>
+<text x="520" y="149" fill="#94a3b8" font-size="9.0" text-anchor="middle">ticker → CIK → 10-K</text>
+<text x="520" y="164" fill="#94a3b8" font-size="9.0" text-anchor="middle">strip HTML → Item sections</text>
+<rect x="772" y="109" width="156" height="82" rx="7" fill="#0f172a"/>
+<rect x="772" y="109" width="156" height="82" rx="7" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1.5"/>
+<text x="850" y="131" fill="#fff" font-size="11.5" font-weight="600" text-anchor="middle">chunk.py</text>
+<text x="850" y="149" fill="#94a3b8" font-size="9.0" text-anchor="middle">section-aware windows</text>
+<text x="850" y="164" fill="#94a3b8" font-size="9.0" text-anchor="middle">never straddles an Item</text>
+<rect x="1095" y="109" width="151" height="82" rx="7" fill="#0f172a"/>
+<rect x="1095" y="109" width="151" height="82" rx="7" fill="rgba(76, 29, 149, 0.4)" stroke="#a78bfa" stroke-width="1.5"/>
+<text x="1170" y="131" fill="#fff" font-size="11.5" font-weight="600" text-anchor="middle">index.py</text>
+<text x="1170" y="149" fill="#94a3b8" font-size="9.0" text-anchor="middle">BM25 + BGE-small dense</text>
+<text x="1170" y="164" fill="#94a3b8" font-size="9.0" text-anchor="middle">→ FAISS</text>
+<rect x="115" y="349" width="150" height="82" rx="7" fill="#0f172a"/>
+<rect x="115" y="349" width="150" height="82" rx="7" fill="rgba(120, 53, 15, 0.3)" stroke="#fbbf24" stroke-width="1.5"/>
+<text x="190" y="371" fill="#fff" font-size="11.5" font-weight="600" text-anchor="middle">generate.py</text>
+<text x="190" y="389" fill="#94a3b8" font-size="9.0" text-anchor="middle">Claude, grounded</text>
+<text x="190" y="404" fill="#94a3b8" font-size="9.0" text-anchor="middle">inline [n] citations</text>
+<rect x="445" y="349" width="151" height="82" rx="7" fill="#0f172a"/>
+<rect x="445" y="349" width="151" height="82" rx="7" fill="rgba(136, 19, 55, 0.4)" stroke="#fb7185" stroke-width="1.5"/>
+<text x="520" y="371" fill="#fff" font-size="11.5" font-weight="600" text-anchor="middle">Cross-Encoder</text>
+<text x="520" y="389" fill="#94a3b8" font-size="9.0" text-anchor="middle">bge-reranker-base</text>
+<text x="520" y="404" fill="#94a3b8" font-size="9.0" text-anchor="middle">reads (query, passage)</text>
+<rect x="775" y="349" width="151" height="82" rx="7" fill="#0f172a"/>
+<rect x="775" y="349" width="151" height="82" rx="7" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1.5"/>
+<text x="850" y="371" fill="#fff" font-size="11.5" font-weight="600" text-anchor="middle">RRF Fusion</text>
+<text x="850" y="389" fill="#94a3b8" font-size="9.0" text-anchor="middle">rank-based merge</text>
+<text x="850" y="404" fill="#94a3b8" font-size="9.0" text-anchor="middle">no score normalization</text>
+<rect x="1095" y="349" width="150" height="82" rx="7" fill="#0f172a"/>
+<rect x="1095" y="349" width="150" height="82" rx="7" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1.5"/>
+<text x="1170" y="371" fill="#fff" font-size="11.5" font-weight="600" text-anchor="middle">BM25 ∥ Dense</text>
+<text x="1170" y="389" fill="#94a3b8" font-size="9.0" text-anchor="middle">exact terms · numbers</text>
+<text x="1170" y="404" fill="#94a3b8" font-size="9.0" text-anchor="middle">paraphrase via BGE</text>
+<rect x="115" y="586" width="150" height="67" rx="7" fill="#0f172a"/>
+<rect x="115" y="586" width="150" height="67" rx="7" fill="rgba(8, 51, 68, 0.4)" stroke="#22d3ee" stroke-width="1.5"/>
+<text x="190" y="608" fill="#fff" font-size="11.5" font-weight="600" text-anchor="middle">FastAPI /ask</text>
+<text x="190" y="626" fill="#94a3b8" font-size="9.0" text-anchor="middle">+ Streamlit · Docker</text>
+<rect x="428" y="579" width="183" height="82" rx="7" fill="#0f172a"/>
+<rect x="428" y="579" width="183" height="82" rx="7" fill="rgba(136, 19, 55, 0.4)" stroke="#fb7185" stroke-width="1.5"/>
+<text x="520" y="601" fill="#fff" font-size="11.5" font-weight="600" text-anchor="middle">evaluate.py</text>
+<text x="520" y="619" fill="#94a3b8" font-size="9.0" text-anchor="middle">section recall@k</text>
+<text x="520" y="634" fill="#94a3b8" font-size="9.0" text-anchor="middle">reranker ablation: ON vs OFF</text>
+<text x="40" y="727" fill="#fff" font-size="10" font-weight="600">Legend</text>
+<rect x="106" y="718" width="15" height="10" rx="2" fill="rgba(8, 51, 68, 0.4)" stroke="#22d3ee" stroke-width="1"/>
+<text x="126" y="727" fill="#94a3b8" font-size="8.5">Frontend/UI</text>
+<rect x="210.1" y="718" width="15" height="10" rx="2" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1"/>
+<text x="230.1" y="727" fill="#94a3b8" font-size="8.5">Backend</text>
+<rect x="293.79999999999995" y="718" width="15" height="10" rx="2" fill="rgba(76, 29, 149, 0.4)" stroke="#a78bfa" stroke-width="1"/>
+<text x="313.79999999999995" y="727" fill="#94a3b8" font-size="8.5">Data/Index</text>
+<rect x="392.79999999999995" y="718" width="15" height="10" rx="2" fill="rgba(120, 53, 15, 0.3)" stroke="#fbbf24" stroke-width="1"/>
+<text x="412.79999999999995" y="727" fill="#94a3b8" font-size="8.5">Model/Cloud</text>
+<rect x="496.9" y="718" width="15" height="10" rx="2" fill="rgba(136, 19, 55, 0.4)" stroke="#fb7185" stroke-width="1"/>
+<text x="516.9" y="727" fill="#94a3b8" font-size="8.5">Eval/Gate</text>
+<rect x="590.8" y="718" width="15" height="10" rx="2" fill="rgba(30, 41, 59, 0.5)" stroke="#94a3b8" stroke-width="1"/>
+<text x="610.8" y="727" fill="#94a3b8" font-size="8.5">External</text>
 </svg></div>
-    <div class="cards"><div class="card"><div class="card-header"><div class="card-dot cyan"></div><h3>Ingest</h3></div><ul><li>• structure-aware chunking of 10-K filings</li><li>• BGE embeddings → FAISS dense index</li><li>• BM25 sparse index over the same chunks</li></ul></div><div class="card"><div class="card-header"><div class="card-dot emerald"></div><h3>Retrieve &amp; answer</h3></div><ul><li>• hybrid dense + sparse retrieval</li><li>• RRF fusion → cross-encoder rerank</li><li>• Claude answers with inline citations</li></ul></div><div class="card"><div class="card-header"><div class="card-dot violet"></div><h3>Evaluated</h3></div><ul><li>• labeled Q&amp;A eval set</li><li>• faithfulness + context-recall scored</li><li>• Streamlit UI + FastAPI + Docker</li></ul></div></div>
-    <p class="footer">sec-rag-analyst · hybrid RAG over SEC 10-Ks · BM25 + FAISS + BGE + cross-encoder · Claude · FastAPI + Streamlit + Docker</p>
+    <div class="cards"><div class="card"><div class="card-header"><div class="card-dot violet"></div><h3>10-Ks are the hard case, so the ingest is not generic</h3></div><ul><li>• 100+ pages, dense tables, repetitive boilerplate and cross-references, where naive embed-everything-plus-top-k retrieves plausible-but-wrong passages</li><li>• ingest resolves a ticker to a CIK, pulls the latest 10-K, strips HTML and splits it into Item sections</li><li>• chunking is section-aware sliding word windows with overlap that NEVER straddle an Item boundary, so a chunk always belongs to one answerable section</li><li>• an offline path builds a synthetic filing so the whole pipeline runs with no network and no API key</li></ul></div><div class="card"><div class="card-header"><div class="card-dot emerald"></div><h3>Four retrieval stages, so each one's contribution is measurable</h3></div><ul><li>• BM25 top-N catches exact terms, numbers and Item references</li><li>• dense top-N via BGE-small catches paraphrase, where "how profitable" matches "gross margin"</li><li>• RRF fuses them by rank rather than score, which avoids fragile score normalization between two different scales</li><li>• a cross-encoder reads (query, passage) jointly for precision, and --no-rerank returns the fused list, which is exactly the ablation the eval uses</li></ul></div><div class="card"><div class="card-header"><div class="card-dot cyan"></div><h3>Cited, served, and measurable</h3></div><ul><li>• generation is grounded with inline [n] citations pointing at the exact retrieved passage, and falls back to extractive top passages with no API key</li><li>• the eval measures section recall@k (did retrieval surface a chunk from the Item that should answer it?) and reruns it with rerank ON versus OFF to get the lift</li><li>• served as FastAPI POST /ask plus a Streamlit UI, Dockerized</li><li>• status: the eval harness is built and runnable, but no measured recall or ablation numbers are committed to the README yet</li></ul></div></div>
+    <p class="footer">sec-rag-analyst · rank-bm25 + sentence-transformers BGE + FAISS · bge-reranker-base · Claude · FastAPI + Streamlit</p>
   </div>
 <script>
     async function copyAsImage(btn) {
